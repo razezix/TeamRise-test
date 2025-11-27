@@ -1,0 +1,221 @@
+/* === Базовые стили === */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #111827;
+    background: #f3f4f6;
+}
+
+
+/* Контейнер всей страницы */
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    animation: page-fade-in 0.7s ease-out both;
+}
+
+
+/* === Шапка === */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.header__logo {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+}
+
+.header__login-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.header__login-btn:hover {
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    transform: translateY(-1px);
+    background-color: #f9fafb;
+}
+
+.header__login-btn:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+
+/* === Hero-блок === */
+
+.hero {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 24px 20px 40px;
+}
+
+.hero__inner {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    /* по умолчанию мобильный вид */
+    gap: 24px;
+}
+
+
+/* Левая часть (текст) */
+
+.hero__content {
+    max-width: 480px;
+}
+
+.hero__title {
+    margin: 0 0 12px;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+.hero__subtitle {
+    margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #4b5563;
+}
+
+
+/* CTA-кнопка */
+
+.hero__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: none;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.hero__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.28);
+    background-color: #1d4ed8;
+}
+
+.hero__cta:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+}
+
+.hero__cta:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 3px;
+}
+
+
+/* Правая часть (картинка / блок) */
+
+.hero__media {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero__media-block {
+    width: 100%;
+    max-width: 420px;
+    height: 220px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #2563eb, #9333ea);
+    box-shadow: 0 25px 40px rgba(15, 23, 42, 0.25);
+}
+
+
+/* === Анимация появления экрана === */
+
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* === Адаптив === */
+
+
+/* Мобильный вид по умолчанию:
+   - сначала текст, потом кнопка (уже в разметке)
+   - ниже блок с картинкой (flex-column) */
+
+
+/* Десктоп: при ширине 1366px и больше — текст слева, картинка справа */
+
+@media (min-width: 1366px) {
+    .hero {
+        padding-top: 40px;
+    }
+    .hero__inner {
+        flex-direction: row;
+        align-items: center;
+        gap: 56px;
+    }
+    .hero__title {
+        font-size: 40px;
+    }
+    .hero__subtitle {
+        font-size: 16px;
+    }
+    .hero__media-block {
+        height: 280px;
+    }
+}
+
+
+/* Чуть удобнее на средних экранах (например, планшеты 768–1365px) */
+
+@media (min-width: 768px) and (max-width: 1365px) {
+    .hero__inner {
+        gap: 36px;
+    }
+    .hero__title {
+        font-size: 32px;
+    }
+    .hero__media-block {
+        height: 240px;
+    }
+}
